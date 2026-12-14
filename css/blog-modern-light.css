@@ -1,0 +1,64 @@
+/* 红兔哥的博客 - 简洁现代浅色覆盖样式
+   用法：在 Hexo 主题的 head 注入或 custom.css 中引入本文件，
+   或把本文件放到站点 css/ 下并在每页 </head> 前加：
+   <link rel="stylesheet" href="/css/blog-modern-light.css">
+*/
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --ink:#1a1d23; --muted:#6b7280;
+  --line:#e8eaef; --accent:#2563eb; --accent-soft:#eef4ff;
+  --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg)!important;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.75}
+::selection{background:#dbeafe}
+
+/* 顶栏：毛玻璃 + 细线 */
+.navbar-main{background:rgba(255,255,255,.82)!important;backdrop-filter:saturate(1.6) blur(14px);
+  border-bottom:1px solid var(--line);box-shadow:none!important}
+.navbar-item{color:#374151!important;font-weight:500;border-radius:999px;margin:0 2px}
+.navbar-item:hover,.navbar-item.is-active{background:var(--accent-soft)!important;color:var(--accent)!important}
+.navbar-logo img{border-radius:10px}
+
+/* 卡片：大圆角、轻阴影、留白 */
+.card{background:var(--surface)!important;border:1px solid var(--line);
+  border-radius:var(--radius)!important;box-shadow:var(--shadow)!important;margin-bottom:20px;overflow:hidden}
+.card-content{padding:28px 32px}
+@media(max-width:768px){.card-content{padding:20px}}
+
+/* 文章 */
+.article .title{font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.article .title a{color:var(--ink)!important}
+.article .title a:hover{color:var(--accent)!important}
+.article-meta{color:var(--muted)!important;letter-spacing:.02em}
+.article .content{color:#333a45}
+.article .content img{border-radius:12px;border:1px solid var(--line)}
+.article .content a{color:var(--accent)}
+.article-more{border:1px solid var(--line)!important;background:#fff!important;color:var(--accent)!important;
+  border-radius:999px!important;padding:6px 18px!important;font-weight:600}
+.article-more:hover{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.article .content pre{border-radius:12px;border:1px solid var(--line);background:#f8fafc!important}
+.article .content code{border-radius:6px;background:#f1f5f9;color:#b91c1c;padding:.1em .35em}
+.article .content blockquote{border-left:3px solid var(--accent);background:var(--accent-soft);
+  border-radius:0 10px 10px 0;color:#374151}
+
+/* 侧栏 */
+.widget .menu-label{color:var(--muted)!important;font-weight:700;letter-spacing:.08em}
+.widget .menu-list a{border-radius:10px;color:#374151}
+.widget .menu-list a:hover{background:var(--accent-soft);color:var(--accent)}
+.tag{background:#f1f5f9!important;color:#475569!important;border-radius:999px!important}
+.avatar{box-shadow:0 8px 20px -8px rgba(37,99,235,.45)}
+.button.is-primary{background:var(--accent)!important;border-radius:999px!important;box-shadow:none!important}
+.button.is-primary:hover{background:#1d4ed8!important}
+
+/* 分页 / 页脚 / 回到顶部 */
+.pagination-link,.pagination-previous,.pagination-next{border-radius:999px!important;border-color:var(--line)!important;background:#fff}
+.pagination-link.is-current{background:var(--accent)!important;border-color:var(--accent)!important}
+.footer{background:transparent!important;border-top:1px solid var(--line);color:var(--muted)}
+#back-to-top{background:var(--accent)!important;border-radius:50%!important;
+  box-shadow:0 10px 24px -10px rgba(37,99,235,.6)!important}
+
+/* 搜索框 */
+.searchbox-container{border-radius:20px!important;box-shadow:0 24px 60px -20px rgba(16,24,40,.35)!important}
+.searchbox-input{border-radius:12px!important}
